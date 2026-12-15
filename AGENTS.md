@@ -16,6 +16,7 @@ Vor jeder Projektarbeit zuerst `PROJECT_CONTEXT.md` und `NEXT_STEPS.md` lesen.
 - Erklärungen verständlich formulieren und keine besonderen technischen Vorkenntnisse voraussetzen. Keine persönlichen Aussagen über Fähigkeiten, Kenntnisse, Gewohnheiten oder Arbeitsweise des Entwicklers dokumentieren.
 - Bei Git-Projekten dokumentierte Branch-Grenzen beachten. Branches nicht ohne ausdrücklichen Auftrag wechseln oder zusammenführen.
 - Keine Versionen, Buildnummern, Commits, Pushes, Tags, Releases oder Veröffentlichungen ohne ausdrücklichen Auftrag erstellen oder ändern.
+- Erstelle für jede öffentliche Beta und Final genau eine `SHA256SUMS.txt` mit je einer Zeile für macOS-DMG, macOS-ZIP und Web-ZIP. Prüfe die Datei vor dem Upload. Einzelne `.sha256`-Dateien bleiben in der lokalen Sicherung und werden nicht hochgeladen.
 - GitHub-Release-Notizen müssen die tatsächlich veröffentlichten Funktionen,
   Fehlerkorrekturen, Datenschutzwirkungen und durchgeführten Prüfungen
   verständlich zusammenfassen. Automatisch erzeugte Commit-Namen genügen nicht

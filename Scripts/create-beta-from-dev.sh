@@ -130,13 +130,13 @@ create_github_release() {
     local artifact_version="v$version"
     local release_tag="v$version"
 
+    (cd "$backup_directory" && shasum -a 256 -c SHA256SUMS.txt)
+
     GH_PROMPT_DISABLED=1 gh release create "$release_tag" \
         "$backup_directory/UroBilanz-macOS-Swift-$artifact_version.zip" \
-        "$backup_directory/UroBilanz-macOS-Swift-$artifact_version.zip.sha256" \
         "$backup_directory/UroBilanz-macOS-Swift-$artifact_version.dmg" \
-        "$backup_directory/UroBilanz-macOS-Swift-$artifact_version.dmg.sha256" \
         "$backup_directory/UroBilanz-Web-$artifact_version.zip" \
-        "$backup_directory/UroBilanz-Web-$artifact_version.zip.sha256" \
+        "$backup_directory/SHA256SUMS.txt" \
         --target "$target_commit" \
         --title "UroBilanz $version" \
         --notes-file "$notes_file" \
