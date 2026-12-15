@@ -41,7 +41,9 @@ Daten-Backend-Dienst.
 - Xcode dient primaer zum Bauen/Testen der Legacy-macOS-App.
 - Bestehende Release-Pakete fuer Beta/Final entstehen ueber
   `Scripts/build-release-package.sh`. Dieses Skript baut Swift-App, Web-App,
-  ZIP, DMG und SHA256-Dateien gemeinsam.
+  ZIP und DMG gemeinsam. Bei öffentlichen Betas und Finals prüft der
+  Release-Ablauf alle drei Pakete anhand einer gemeinsamen `SHA256SUMS.txt`.
+  Einzelne `.sha256`-Dateien bleiben in den lokalen Sicherungen.
 - `apps/web/build_web.sh` ist nur ein internes Hilfsskript fuer den Web-Build.
 - `.github/workflows/pages.yml` veroeffentlicht die Web-App bei Aenderungen an
   `apps/web/**` automatisch ueber GitHub Pages.

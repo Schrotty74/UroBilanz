@@ -67,6 +67,7 @@ esac
 mac_zip="$backup_directory/UroBilanz-macOS-Swift-$artifact_version.zip"
 mac_dmg="$backup_directory/UroBilanz-macOS-Swift-$artifact_version.dmg"
 web_zip="$backup_directory/UroBilanz-Web-$artifact_version.zip"
+checksum_file="$backup_directory/SHA256SUMS.txt"
 app_bundle="$release_directory/$app_name.app"
 derived_data_path="$root_directory/.build/xcode-$channel-derived-data"
 product_app="$derived_data_path/Build/Products/$configuration/$app_name.app"
@@ -89,7 +90,7 @@ xcodebuild \
 ditto "$product_app" "$app_bundle"
 
 rm -f "$mac_zip" "$mac_dmg" "$web_zip" \
-    "$mac_zip.sha256" "$mac_dmg.sha256" "$web_zip.sha256"
+    "$mac_zip.sha256" "$mac_dmg.sha256" "$web_zip.sha256" "$checksum_file"
 
 ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent "$app_bundle" "$mac_zip"
 
@@ -121,9 +122,17 @@ ditto -c -k --norsrc --noextattr --noqtn --noacl \
 
 (
     cd "$backup_directory"
-    for artifact in "$(basename "$mac_zip")" "$(basename "$mac_dmg")" "$(basename "$web_zip")"; do
+    artifacts=("$(basename "$mac_zip")" "$(basename "$mac_dmg")" "$(basename "$web_zip")")
+    for artifact in "${artifacts[@]}"; do
         shasum -a 256 "$artifact" > "$artifact.sha256"
     done
+    case "$version" in
+        *local*|*test*) ;;
+        *)
+            shasum -a 256 "${artifacts[@]}" > "$(basename "$checksum_file")"
+            shasum -a 256 -c "$(basename "$checksum_file")"
+            ;;
+    esac
 )
 
 echo "Release package created"
