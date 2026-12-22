@@ -52,3 +52,11 @@ DerivedData/
 *.tmp
 *.bak
 node_modules/
+
+# Secrets & certificates
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.p8
