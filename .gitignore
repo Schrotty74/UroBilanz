@@ -52,3 +52,9 @@ DerivedData/
 *.tmp
 *.bak
 node_modules/
+
+# Interne Notizen, nicht veröffentlichen
+/AGENTS.md
+/CHAT_TEMPLATE.md
+/NEXT_STEPS.md
+/PROJECT_CONTEXT.md
